@@ -22,17 +22,19 @@ bool[] statuses = new bool[InitialSize];
 DateTime[] dates = new DateTime[InitialSize];
 int count = 0;
 
-while (true)
+bool running = true;
+while (running)
 {
     Console.Write("> ");
     string? input = Console.ReadLine();
-    if (input == null || input == "exit") break;
+    if (input == null) break;
     string[] parts = input.Trim().Split(' ', 2);
     string argsText = parts.Length == 2 ? parts[1].Trim() : "";
     try
     {
         switch (parts[0])
         {
+            case "exit": Exit(); break;
             case "help": Help(); break;
             case "profile": ShowProfile(); break;
             case "add": Add(argsText is "-m" or "--multiline" ? Multiline() : Quoted(argsText)); break;
@@ -55,6 +57,12 @@ while (true)
     {
         Console.WriteLine(error.Message);
     }
+}
+
+void Exit()
+{
+    running = false;
+    Console.WriteLine("До свидания!");
 }
 
 void Help() => Console.WriteLine("""
@@ -128,7 +136,8 @@ void View(bool showIndex, bool showDone, bool showDate)
     for (int i = 0; i < count; i++)
     {
         string text = todos[i].Replace('\n', ' ').Replace('\t', ' ');
-        if (text.Length > 30) text = text[..30] + "...";
+        const int MaxLength = 30;
+        if (text.Length > MaxLength) text = text[..MaxLength] + "...";
         Row(i.ToString(), text, statuses[i] ? "выполнена" : "не выполнена", dates[i].ToString("dd.MM.yyyy HH:mm:ss"));
     }
 }

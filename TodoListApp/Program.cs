@@ -16,13 +16,15 @@ while (!int.TryParse(Ask("Год рождения"), out year) || year < 1 || ye
     Console.WriteLine("Проверьте год рождения.");
 }
 
-string[] todos = new string[2];
+const int InitialSize = 2;
+string[] todos = new string[InitialSize];
 int count = 0;
+Console.WriteLine("Введите help для вывода команд.");
 while (true)
 {
     Console.Write("> ");
     string? input = Console.ReadLine();
-    if (input == null || input == "exit") break;
+    if (input == null || input.Trim() == "exit") break;
     switch (input.Trim().Split(' ')[0])
     {
         case "help":

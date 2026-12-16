@@ -1,3 +1,6 @@
+Console.InputEncoding = System.Text.Encoding.UTF8;
+Console.OutputEncoding = System.Text.Encoding.UTF8;
+
 string Ask(string prompt)
 {
     Console.Write(prompt + " ");

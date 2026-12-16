@@ -23,7 +23,7 @@ while (true)
     Console.Write("> ");
     string? input = Console.ReadLine();
     if (input == null || input == "exit") break;
-    switch (input.Split(' ')[0])
+    switch (input.Trim().Split(' ')[0])
     {
         case "help":
             Console.WriteLine("add — добавить, view — список, help — справка, profile — профиль, exit — выход");
@@ -32,8 +32,8 @@ while (true)
             Console.WriteLine($"{firstName} {lastName}, {year}");
             break;
         case "add":
-            string[] parts = input.Split('"');
-            if (parts.Length != 3 || string.IsNullOrWhiteSpace(parts[1]))
+            string[] parts = input.Trim().Split('"');
+            if (parts.Length != 3 || parts[0].TrimEnd() != "add" || parts[2] != "" || string.IsNullOrWhiteSpace(parts[1]))
                 Console.WriteLine("Нужно ввести задачу в кавычках.");
             else
             {

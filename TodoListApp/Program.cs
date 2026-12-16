@@ -32,6 +32,6 @@ while (true)
     }
     catch (FormatException error)
     {
-        Console.WriteLine(error.Message);
+        new ErrorCommand { Message = error.Message }.Execute();
     }
 }

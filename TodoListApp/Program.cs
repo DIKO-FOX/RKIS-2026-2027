@@ -22,17 +22,19 @@ bool[] statuses = new bool[InitialSize];
 DateTime[] dates = new DateTime[InitialSize];
 int count = 0;
 
-while (true)
+bool running = true;
+while (running)
 {
     Console.Write("> ");
     string? input = Console.ReadLine();
-    if (input == null || input == "exit") break;
+    if (input == null) break;
     string[] parts = input.Trim().Split(' ', 2);
     string argsText = parts.Length == 2 ? parts[1].Trim() : "";
     try
     {
         switch (parts[0])
         {
+            case "exit": Exit(); break;
             case "help": Help(); break;
             case "profile": ShowProfile(); break;
             case "add": Add(Quoted(argsText)); break;
@@ -51,6 +53,12 @@ while (true)
     {
         Console.WriteLine(error.Message);
     }
+}
+
+void Exit()
+{
+    running = false;
+    Console.WriteLine("До свидания!");
 }
 
 void Help() => Console.WriteLine("help — справка, profile — профиль, add — добавить, view — список, done — выполнить, update — изменить, delete — удалить, exit — выход");

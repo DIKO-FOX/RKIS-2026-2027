@@ -7,6 +7,24 @@ public class TodoList
 
     public void Add(TodoItem item)
     {
+        AddLoaded(item);
+        FileManager.SaveTodos(this, FileManager.TodoPath);
+    }
+
+    public void Done(int index)
+    {
+        items[index].MarkDone();
+        FileManager.SaveTodos(this, FileManager.TodoPath);
+    }
+
+    public void Update(int index, string text)
+    {
+        items[index].UpdateText(text);
+        FileManager.SaveTodos(this, FileManager.TodoPath);
+    }
+
+    internal void AddLoaded(TodoItem item)
+    {
         if (Count == items.Length) IncreaseArray(items, item);
         else items[Count] = item;
         Count++;
@@ -23,6 +41,7 @@ public class TodoList
     {
         for (int i = index; i < Count - 1; i++) items[i] = items[i + 1];
         Array.Clear(items, --Count, 1);
+        FileManager.SaveTodos(this, FileManager.TodoPath);
     }
 
     public void View(bool showIndex, bool showDone, bool showDate)

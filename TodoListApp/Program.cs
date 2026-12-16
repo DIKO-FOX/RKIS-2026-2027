@@ -19,17 +19,19 @@ while (!int.TryParse(Ask("Год рождения"), out year) || year < 1 || ye
 var profile = new Profile { FirstName = firstName, LastName = lastName, BirthYear = year };
 var todos = new TodoList();
 
-while (true)
+bool running = true;
+while (running)
 {
     Console.Write("> ");
     string? input = Console.ReadLine();
-    if (input == null || input == "exit") break;
+    if (input == null) break;
     string[] parts = input.Trim().Split(' ', 2);
     string argsText = parts.Length == 2 ? parts[1].Trim() : "";
     try
     {
         switch (parts[0])
         {
+            case "exit": Exit(); break;
             case "help": Help(); break;
             case "profile": ShowProfile(); break;
             case "add": Add(argsText is "-m" or "--multiline" ? Multiline() : Quoted(argsText)); break;
@@ -52,6 +54,12 @@ while (true)
     {
         Console.WriteLine(error.Message);
     }
+}
+
+void Exit()
+{
+    running = false;
+    Console.WriteLine("До свидания!");
 }
 
 void Help() => Console.WriteLine("""
